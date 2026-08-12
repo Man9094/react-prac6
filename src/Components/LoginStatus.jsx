@@ -1,21 +1,38 @@
 import React, { useState } from "react";
 
+
+// ID: MANN
+// Password: MAN@9094
+const STATIC_USERNAME = "MANN";
+const STATIC_PASSWORD = "MAN@9094";
+
 function LoginStatus() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   const handleLogin = () => {
-    setIsLoggedIn(true);
+    if (username === STATIC_USERNAME && password === STATIC_PASSWORD) {
+      setIsLoggedIn(true);
+      setError("");
+    } else {
+      setError("Invalid username or password!");
+    }
   };
 
   const handleLogout = () => {
     setIsLoggedIn(false);
+    setUsername("");
+    setPassword("");
+    setError("");
   };
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8 text-center">
 
-        {/* Conditional Rendering */}
+        
         {isLoggedIn ? (
           <>
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
@@ -23,7 +40,7 @@ function LoginStatus() {
             </div>
 
             <h1 className="text-3xl font-bold text-gray-800">
-              Welcome Back!
+              Welcome Back, {STATIC_USERNAME}!
             </h1>
 
             <p className="mt-3 text-gray-600">
@@ -50,6 +67,26 @@ function LoginStatus() {
             <p className="mt-3 text-gray-600">
               Please log in to continue.
             </p>
+
+            <input
+              type="text"
+              placeholder="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              className="mt-4 w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-700 focus:border-blue-500 focus:outline-none"
+            />
+
+            <input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="mt-3 w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-700 focus:border-blue-500 focus:outline-none"
+            />
+
+            {error && (
+              <p className="mt-3 text-red-500 font-semibold">{error}</p>
+            )}
 
             <button
               onClick={handleLogin}
