@@ -35,8 +35,8 @@ function LoginStatus() {
       className="min-h-screen w-full flex flex-col justify-between bg-cover bg-center bg-no-repeat relative font-sans text-gray-800"
       style={{ backgroundImage: `url('/guni-bg.png')` }}
     >
-      {/* Professional Dark Navy Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0b1f3ae6] via-[#0b1f3acc] to-[#0b1f3af2] backdrop-blur-[2px]"></div>
+      {/* Dark Navy Overlay using Pure Tailwind */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0b1f3a]/90 via-[#0b1f3a]/80 to-[#0b1f3a]/95 backdrop-blur-[2px]"></div>
 
       {/* Top Navbar */}
       <header className="relative z-10 w-full bg-[#0b1f3a]/90 border-b border-[#dfa837]/30 px-6 py-3 flex justify-between items-center shadow-lg">
@@ -124,7 +124,7 @@ function LoginStatus() {
 
                 <button
                   onClick={handleLogout}
-                  className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold text-sm rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2"
+                  className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold text-sm rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -141,7 +141,7 @@ function LoginStatus() {
                   <button
                     type="button"
                     onClick={() => setUserRole("student")}
-                    className={`flex-1 py-2 rounded-lg transition ${
+                    className={`flex-1 py-2 rounded-lg transition cursor-pointer ${
                       userRole === "student"
                         ? "bg-[#0b1f3a] text-[#dfa837] shadow-sm font-bold"
                         : "text-gray-600 hover:text-gray-900"
@@ -152,7 +152,7 @@ function LoginStatus() {
                   <button
                     type="button"
                     onClick={() => setUserRole("faculty")}
-                    className={`flex-1 py-2 rounded-lg transition ${
+                    className={`flex-1 py-2 rounded-lg transition cursor-pointer ${
                       userRole === "faculty"
                         ? "bg-[#0b1f3a] text-[#dfa837] shadow-sm font-bold"
                         : "text-gray-600 hover:text-gray-900"
@@ -211,7 +211,7 @@ function LoginStatus() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 cursor-pointer"
                     >
                       {showPassword ? (
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -240,7 +240,7 @@ function LoginStatus() {
                 {/* Login Button */}
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#0b1f3a] hover:bg-[#132e54] text-[#dfa837] border border-[#dfa837]/30 font-bold text-sm rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2"
+                  className="w-full py-3 bg-[#0b1f3a] hover:bg-[#132e54] text-[#dfa837] border border-[#dfa837]/30 font-bold text-sm rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <span>LOGIN TO PORTAL</span>
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
